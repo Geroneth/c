@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Маши 🍊</title>
+
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:linear-gradient(#ffe0b2,#ffb347);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* screens */
+.screen{
+  position:absolute;
+  text-align:center;
+  transition:.5s;
+}
+
+.hidden{opacity:0;pointer-events:none;}
+
+/* envelope */
+.envelope{
+  width:200px;height:140px;
+  background:#fff;
+  position:relative;
+  cursor:pointer;
+}
+.lid{
+  position:absolute;top:0;width:100%;height:70px;
+  background:#f06020;
+  clip-path:polygon(0 0,50% 100%,100% 0);
+  transition:.6s;
+}
+.open .lid{transform:rotateX(-180deg);}
+
+/* game */
+.game{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.options{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.option{
+  padding:10px 15px;
+  background:white;
+  border-radius:20px;
+  cursor:pointer;
+  transition:.3s;
+  position:relative;
+}
+
+.option:hover{transform:scale(1.1);}
+
+/* running away 😂 */
+.run{
+  position:absolute;
+}
+
+/* final */
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#f06020;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- intro -->
+<div class="screen" id="intro">
+  <h2>У меня есть квест для тебя 😏🎮</h2>
+</div>
+
+<!-- envelope -->
+<div class="screen hidden" id="envScreen">
+  <div class="envelope" id="env">
+    <div class="lid"></div>
+  </div>
+  <p>Открой, если не боишься 😄</p>
+</div>
+
+<!-- game -->
+<div class="screen hidden" id="game">
+  <h2>Выбери идеальный план 👇</h2>
+
+  <div class="options">
+    <div class="option run">Сидеть дома и грустить 🥲</div>
+    <div class="option run">Смотреть в потолок 3 часа 😐</div>
+    <div class="option run">Учить 100 слов без смысла 😵</div>
+
+    <div class="option" onclick="win()">Погулять + Deutsch 🇩🇪🍊</div>
+  </div>
+</div>
+
+<!-- final -->
+<div class="screen hidden" id="final">
+  <h1>Ну всё 😌</h1>
+  <p>Ты выбрала лучший вариант</p>
+  <p><b>Тогда я зову тебя гулять 😉</b></p>
+  <button onclick="alert('Жду тебя 😏🍊')">Согласиться</button>
+</div>
+
+<script>
+const intro = document.getElementById('intro');
+const envScreen = document.getElementById('envScreen');
+const game = document.getElementById('game');
+const final = document.getElementById('final');
+const env = document.getElementById('env');
+
+// переходы
+setTimeout(()=>{
+  intro.classList.add('hidden');
+  envScreen.classList.remove('hidden');
+},2000);
+
+env.onclick = ()=>{
+  env.classList.add('open');
+  setTimeout(()=>{
+    envScreen.classList.add('hidden');
+    game.classList.remove('hidden');
+  },700);
+};
+
+// убегающие варианты 😂
+document.querySelectorAll('.run').forEach(el=>{
+  el.addEventListener('mouseover',()=>{
+    el.style.position='absolute';
+    el.style.left=Math.random()*80+'vw';
+    el.style.top=Math.random()*80+'vh';
+  });
+});
+
+function win(){
+  game.classList.add('hidden');
+  final.classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
